@@ -4,10 +4,66 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>김현빈 | Hyun-Bin Kim · Robotics Research</title>
 <link rel="stylesheet" href="css/research.css">
+<style>
+main > section {min-height:calc(100svh - 82px)}
+main > section[hidden]{display:none}
+main > section:focus{outline:none}
+nav {gap:clamp(12px,2vw,32px)}
+nav a[aria-current]{color:#007658;box-shadow:0 3px #007658}
+.hero{display:flex;align-items:center}
+.hero .photo,.hero[data-frame="1"] .photo{background-size:auto 119%}
+.hero[data-frame="2"] .photo{background-size:cover}
+#projects{margin-top:0}
+.project-list{display:grid;grid-template-columns:1fr 2fr;gap:24px;align-items:center}
+.project-list img{width:100%;height:180px;object-fit:contain;background:#f1f6f5;grid-row:span 2}
+.project-list p{margin:0}
+.project-list h3{line-height:1.35;font-size:20px}
+#contact{display:grid;align-items:center;background:#06252a;color:white}
+#contact small{color:#79e8bf}
+#contact h2{font-size:clamp(21px,4vw,50px)}
+.member{display:flex;align-items:center;gap:5%;padding:32px;background:#f1f6f5;border-left:4px solid #007658}
+.member img{width:160px}
+.member h3{margin:16px 0}
+.students{padding:32px 0}
+.students a{color:#007658;font-weight:bold}
+.block{padding-block:clamp(32px,6vh,74px)}
+@media(max-width:950px){
+main > section{min-height:calc(100svh - 96px)}
+nav{gap:0}
+}
+@media(max-width:720px){
+header .row{height:126px}
+nav{display:grid;grid-template-columns:repeat(4,1fr);font-size:12px;text-align:center;row-gap:8px}
+main > section{min-height:calc(100svh - 126px)}
+.hero{align-items:start}
+.hero .photo{background-size:240% auto}
+.hero[data-frame="1"] .photo{background-size:180% auto}
+.member,.project-list{display:block}
+.member{padding:22px}
+.member img{display:block;width:110px;margin-bottom:16px}
+.project-list p{margin-bottom:32px}
+}
+
+.topic-image{width:100%;height:clamp(145px,20vh,230px);object-fit:contain;background:white;margin:16px 0}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.filters button{color:#006749;border-color:#a7c4bd;width:auto;padding:0 15px;font-size:14px;border-radius:24px}
+.filters button[aria-pressed=true],.filters button:hover{background:#006749;color:white}
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 20px}
+.gallery-grid img{display:block;width:100%;aspect-ratio:1.65;object-fit:contain;background:#f1f6f5;margin-bottom:10px}
+.gallery-grid a:hover img{outline:2px solid #008064}
+dialog{border:none;padding:12px;background:#06252a;color:white;max-width:94vw}
+dialog::backdrop{background:#001a1eee}
+dialog img{display:block;width:min(920px,86vw);height:68svh;object-fit:contain}
+dialog .row{gap:10px;padding-top:10px}
+dialog button{flex-shrink:0}
+dialog span{text-align:center;flex:1}
+@media(max-width:950px){.gallery-grid{grid-template-columns:repeat(2,1fr)}.topics{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}}
+@media(max-width:720px){nav{grid-template-columns:1.3fr 1fr 1fr 1fr}.gallery-grid{gap:18px 10px;font-size:13px}.filters button{padding:0 9px;font-size:12px}dialog span{font-size:13px}}
+</style>
 <header><div class="wrap row"><a class="brand" href="#home"><i>HB</i> Hyun-Bin Kim</a>
-<nav><a href="#research">Research</a><a href="#profile">Professor</a><a href="#papers">Publications</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav></div></header>
-<main id="home">
-<section class="hero" data-frame="0" aria-label="연구 소개">
+<nav aria-label="Main"><a href="#home">Home</a><a href="#research">Research</a><a href="#profile">Professor</a><a href="#members">Members</a><a href="#papers">Publications</a><a href="#projects">Projects</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a></nav></div></header>
+<main>
+<section id="home" class="hero" data-frame="0" aria-label="연구 소개">
 <div class="photo"></div><div class="wrap">
 <small>KONKUK UNIVERSITY &nbsp; / &nbsp; ROBOTICS</small>
 <h1>Robotic Sensing<br>&amp; Control</h1>
@@ -16,169 +72,13 @@
 <div class="controls"><button aria-label="이전 사진">←</button><span id="count">01</span><progress value="1" max="3"></progress>03<button aria-label="다음 사진">→</button></div>
 </div></section>
 <section class="wrap block" id="research"><small>RESEARCH</small><h2>Research Topics</h2><div class="topics">
-<a href="#paper3"><div class="row"><small>01</small>↗</div><svg viewBox="-48 -48 96 96" aria-hidden="true"><ellipse rx="34" ry="15" cy="-10"/><path d="M-34 -10V9a34 15 0 0 0 68 0v-19M0 0v-38m-6 7 6-7 6 7M0 0l40 23M0 0l-40 23"/></svg><h3>Force/Torque Sensing</h3><p>광학 소자와 PCB 기반 유도식 센서로 힘과 토크를 여섯 축에서 측정합니다. 로봇의 발과 관절에 들어가도록 센서를 작게 설계합니다.</p>관련 논문 보기 →</a><a href="#paper2"><div class="row"><small>02</small>↗</div><svg viewBox="-48 -48 96 96" aria-hidden="true"><path d="M-33 -23h61v15h-61zM-25 -15l17 19-14 28M18 -15l17 19-14 28M-31 -8l-7 12 9 21M10 -8l9 12-8 21"/><circle cx="-25" cy="-15" r="4"/><circle cx="18" cy="-15" r="4"/></svg><h3>Legged Robotics</h3><p>로봇이 외력을 받아도 균형을 유지하도록 몸의 움직임을 추정하고 다음 발을 디딜 위치를 최적화합니다.</p>관련 논문 보기 →</a><a href="#paper5"><div class="row"><small>03</small>↗</div><svg viewBox="-48 -48 96 96" aria-hidden="true"><path d="M-12 -32h24v13h-24zM-26 -19h52v11h-52zM-19 -8l-14 16 16 22 7-6-10-16 11-16M19 -8l14 16-16 22-7-6 10-16-11-16"/><circle cy="13" r="10"/></svg><h3>Dexterous Manipulation</h3><p>로봇 손과 그리퍼를 구동하는 케이블의 장력을 측정합니다. 이 정보를 이용해 물체를 잡는 힘을 정밀하게 조절하는 방법을 연구합니다.</p>관련 논문 보기 →</a>
+<a href="#paper3"><div class="row"><small>01</small>↗</div><img class="topic-image" src="images/lab/sensor.jpg" alt=""><h3>Force/Torque Sensing</h3><p>광학 소자와 PCB 기반 유도식 센서로 힘과 토크를 여섯 축에서 측정합니다. 로봇의 발과 관절에 들어가도록 센서를 작게 설계합니다.</p>관련 논문 보기 →</a><a href="#paper2"><div class="row"><small>02</small>↗</div><img class="topic-image" src="images/lab/test.jpg" alt=""><h3>Legged Robotics</h3><p>로봇이 외력을 받아도 균형을 유지하도록 몸의 움직임을 추정하고 다음 발을 디딜 위치를 최적화합니다.</p>관련 논문 보기 →</a><a href="#paper5"><div class="row"><small>03</small>↗</div><img class="topic-image" src="images/lab/hand.jpg" alt=""><h3>Dexterous Manipulation</h3><p>로봇 손과 그리퍼를 구동하는 케이블의 장력을 측정합니다. 이 정보를 이용해 물체를 잡는 힘을 정밀하게 조절하는 방법을 연구합니다.</p>관련 논문 보기 →</a>
 </div></section>
 <section id="profile"><div class="wrap block bio"><img src="images/khb.jpg" alt="김현빈 교수"><div><small>PROFESSOR</small><h2>김현빈 · Hyun-Bin Kim</h2>
 <strong>건국대학교 기계로봇자동차공학부 <span class="position">조교수 임용 예정 · 2027. 3. 1.</span></strong>
 <p>로봇과 환경이 맞닿을 때 생기는 힘을 연구합니다. 센서 설계부터 로봇 제작, 제어 알고리즘 개발까지 직접 수행하고 실제 보행 실험으로 검증합니다.</p>
 <p>2026. 04 &nbsp; KAIST Mobility Research Center 연구조교수 · 세종과학펠로우십<br>2025. 03 &nbsp; KAIST 박사후연구원 · 장영실펠로우십<br>2025. 02 &nbsp; KAIST 기계공학 박사 (석사 2022, 학사 2020)</p>
-<a href="https://scholar.google.com/citations?user=ipkDhjIAAAAJ">Google Scholar ↗</a>　<a href="https://www.linkedin.com/in/hyun-bin-kim-40457334b/">LinkedIn ↗</a></div></div></section>
-<section class="wrap block" id="papers"><small>PUBLICATIONS</small><h2>Selected Papers</h2>
-<a class="paper" id="paper1" href="https://doi.org/10.1109/TIM.2026.3746822"><b>2026</b><span>A Compact Optical Joint Torque Measurement System Using Redundant Photo-Reflectors and Quadratic-Programming Calibration<em>IEEE Transactions on Instrumentation and Measurement</em></span>↗</a><a class="paper" id="paper2" href="https://doi.org/10.1109/TMECH.2026.3720700"><b>2026</b><span>Dual-MPC Footstep Planning for Robust Quadruped Locomotion<em>IEEE/ASME Transactions on Mechatronics</em></span>↗</a><a class="paper" id="paper3" href="https://doi.org/10.1109/JSEN.2026.3683368"><b>2026</b><span>A Compact PCB-Integrated Inductive Six-Axis Force/Torque Sensor<em>IEEE Sensors Journal</em></span>↗</a><a class="paper" id="paper4" href="https://doi.org/10.1109/TIM.2025.3618428"><b>2025</b><span>Compact and Optimized Optical Six-Axis Force/Torque Sensor for Legged Robots<em>IEEE Transactions on Instrumentation and Measurement</em></span>↗</a><a class="paper" id="paper5" href="https://doi.org/10.1109/JSEN.2025.3603225"><b>2025</b><span>A Miniature High-Resolution Tension Sensor Based on a Photo-Reflector for Robotic Hands and Grippers<em>IEEE Sensors Journal</em></span>↗</a><a class="paper" id="paper6" href="https://doi.org/10.1109/JSEN.2025.3573643"><b>2025</b><span>Temperature Compensation Method for a Six-Axis Force/Torque Sensor Using a Gated Recurrent Unit<em>IEEE Sensors Journal</em></span>↗</a>
-<div id="projects"><h2>Research Archive</h2><details><summary>Projects</summary>        
-            
-                
-                    
-                        <img src="images/pros.jpg"  alt="" loading="lazy"/>
-                    
-                    
-                    
-                        <h3>Clinical-Based Development and Validation of High-Performance Prosthetic Hands(National Research Foundation of Korea)(2020-2022)</h3>
-                        <p>
-                            • Developed a motor driver and dual-mode twisted string actuator for robotic hand
-                            and Control using DOB.
-                            • Tools Used: C++, CCS, DSP, BLDC Driver, Maxon Motor, Photo-Coupler, Arduino,
-                            RaspberryPi, STM Nucleoboard, Solidworks, Altium Designer    
-                        </p>
-                        
-                    
-                    
-                
-                
-
-                
-                    
-                        <img src="images/fly.png"  alt="" loading="lazy" />
-                    
-                    
-                    
-                        <h3>Development of Ultra-Efficient Surveillance and Reconnaissance Autonomous Flying Robots Based on Structural Batteries(Agency for defense development)(2020-)</h3>
-                        <p>
-                            • Development of Limbs and Actuation Control with Algorithms for Perching in VTOL
-                                Using Twisted String Actuator
-                            • Control Algorithm Using Reinforce Learning for VTOL
-                            • Tools Used: C++, CCS, DSP, BLDC Driver, Maxon Motor, Photo-Coupler, Arduino,
-                            RaspberryPi, STM Nucleoboard, Solidworks, Altium Designer, IsaacGYM, Gazebo  </p>
-                        
-                    
-                    
-                
-                
-                    
-                        <img src="images/firstpage.jpg"  alt="" loading="lazy" />
-                    
-                    
-                    
-                        <h3>Development of an AI Robot Platform and Standard System for Robot Development and Operation for Seawater Pipeline Inspection(Korea Hydro Nuclear Power)(2020-2022)</h3>
-                        <p>
-                            • Development of Dual Mode Quadruped Robot Using Track Module
-                            • Development of Control Algorithm of Quadruped Robot
-                            • Design of Quadruped Robot and Track Module
-                            • Design of Power and Control PCB
-                            • Design of Inspection Module and Control PCB
-                            • Tools Used: C++, Mbed,STM CubeIDE, STM MCU, BLDC Motor and Driver, Upboard,
-                            IMU, Solidworks, Eagle </p>
-                        
-                    
-                    
-                
-                
-                    
-                        <img src="images/drb.jpg"   alt="" loading="lazy"/>
-                    
-                    
-                    
-                        <h3>DRB-KAIST Center(DRB-Industrial)(2024-)</h3>
-                        <p>
-                            Project Manager
-                            • Development of Autonomous Vehicle
-                            • Design of Autonomous Vehicle
-                            • Design of Power Module and Control PCB
-                            • Design of Sensor Module
-                            • Tools Used: C++, STM CubeIDE, STM MCU, PMSM Motor and Driver, NUC, IMU, Solidworks, Eagle
-                         </p>
-                        
-                    
-                    
-                
-                
-            
-        
-    
-    
-</details><details><summary>Patents</summary>        
-            <h3>6-AXIS FORCE TORQUE SENSOR BASED ON PHOTO COUPLER AND METHOD OF SENSING 6-AXIS FORCE TORQUE BASED ON PHOTO COUPLER MEASUREMENT</h3>
-            <span class="education-date">Feb 2025</span>
-            <h4>KR10-2025-0000095</h4>
-            <ul>
-                <li>
-                    Hyun-Bin Kim, Kyung-Soo Kim, Keun-Ha Choi 
-                </li>
-            </ul>
-        
-        
-            <h3>ROBOT FINGER OF ARTIFICIAL HAND WITH TENSION SENSOR UTILIZING INDUCTANCE</h3>
-            <span class="education-date"> 2024</span>
-            <h4>KR10-2024-0141334</h4>
-            <ul>
-                <li>
-                    Hyun-Bin Kim, Kyung-Soo Kim
-                </li>
-            </ul>
-        
-        
-            <h3>6-AXIS FORCE TORQUE SENSOR BASED ON INDUCTANCE MEASUREMENT AND METHOD OF SENSING 6-AXIS FORCE TORQUE BASED ON INDUCTANCE MEASUREMENT</h3>
-            <span class="education-date"> 2024</span>
-            <h4>KR10-2024-0101868</h4>
-            <ul>
-                <li>
-                    Hyun-Bin Kim, Kyung-Soo Kim
-                </li>
-            </ul>
-        
-        
-            <h3>MOVING ROBOT</h3>
-            <span class="education-date"> 2024</span>
-            <h4>KR10-2024-0095219</h4>
-            <ul>
-                <li>
-                    Hyun-Bin Kim, Kyung-Soo Kim, Keun-Ha Choi, Chanseok Kim, Byeong-Il Ham
-                </li>
-            </ul>
-        
-        
-            <h3>CAMERA EXPLORAION DEVICE FOR INTERNAL INSPECTION OF PIPES</h3>
-            <span class="education-date"> 2024</span>
-            <h4>KR10-2024-0032731</h4>
-            <ul>
-                <li>
-                    Hyun-Bin Kim, Kyung-Soo Kim, Keun-Ha Choi, Chanseok Kim, Keonmu Kim
-                </li>
-            </ul>
-        
-        
-            <h3>OPTICAL NON-CONTACT TORQUE SENSOR</h3>
-            <span class="education-date">2024</span>
-            <h4>KR10-2024-0021550</h4>
-            <ul>
-                <li>
-                    Hyun-Bin Kim, Kyung-Soo Kim
-                </li>
-            </ul>
-        
-        
-            <h3>6-AXIS FORCE/TORQUE SENSOR</h3>
-            <span class="education-date">2022/2024</span>
-            <h4>KR(10-2022-0072314/10-2675600)</h4>
-            <ul>
-                <li>
-                    Hyun-Bin Kim, Kyung-Soo Kim 10.8080/1020220072314
-                </li>
-            </ul>
-                
-    
-
-    </details><details><summary>Awards</summary>        
+<a href="https://scholar.google.com/citations?user=ipkDhjIAAAAJ">Google Scholar ↗</a>　<a href="https://www.linkedin.com/in/hyun-bin-kim-40457334b/">LinkedIn ↗</a></div></div><div class="wrap"><details><summary>Awards</summary>        
             <h3>Jang Young Sil Fellowship</h3>
             <span class="education-date">Apr 2025</span>
             <h4>KAIST</h4>
@@ -236,7 +136,74 @@
 
         
         
-    </details><details><summary>Earlier publication list</summary>	
+    </details><details><summary>Teaching experience</summary>        
+            
+                <h3>Teaching Assistant</h3>
+                <h4>KAIST Department of Mechanical Engineering</h4>
+                <p>
+                    Capstone Design 1 (Prof. Jinwhan Kim)
+                </p>
+            
+
+            
+                <h3>Teaching Assistant</h3>
+                <h4>KAIST Department of Mechanical Engineering</h4>
+                <p>
+                    Linear System Control (Prof. Hae-Won Park)
+                </p>
+            
+            
+                <h3>Teaching Assistant</h3>
+                <h4>KAIST Department of Mechanical Engineering</h4>
+                <p>
+                    Introduction to Robotics Engineering (Prof. Hae-Won Park)
+                </p>
+            
+            
+                <h3>Teaching Assistant</h3>
+                <h4>KAIST Department of Mechanical Engineering</h4>
+                <p>
+                    Linear System Control (Prof. Hae-Won Park)
+                </p>
+            
+            
+                <h3>Teaching Assistant</h3>
+                <h4>KAIST Department of Mechanical Engineering</h4>
+                <p>
+                    Introduction to Robotics Engineering (Prof. Hae-Won Park)
+                </p>
+            
+            
+                <h3>Teaching Assistant</h3>
+                <h4>KAIST Department of Mechanical Engineering</h4>
+                <p>
+                    Linear System Control (Prof. Hae-Won Park)
+                </p>
+            
+            
+                <h3>Teaching Assistant</h3>
+                <h4>KAIST Department of Mechanical Engineering</h4>
+                <p>
+                    Mechatronics System Design (Prof. HyungSoon Park and Prof. Huitaek Yun)
+                </p>
+            
+        
+    
+</details></div></section>
+<section class="wrap block" id="members">
+<small>OUR TEAM</small><h2>Members</h2>
+<a class="member" href="#profile">
+<img src="images/khb.jpg" alt="">
+<div><small>PRINCIPAL INVESTIGATOR</small>
+<h3>김현빈 · Hyun-Bin Kim</h3>
+건국대학교 기계로봇자동차공학부<br><span class="position">조교수 임용 예정 · 2027. 3. 1.</span>
+<p>힘·토크 센싱 · 사족보행 로봇 · 로봇 손 제어</p>
+<b>교수 소개 보기 →</b></div></a>
+<div class="students"><h3>Students</h3><p>현재 공개된 학생 명단이 없습니다.</p><a href="#contact">연구 참여 문의 →</a></div>
+</section>
+<section class="wrap block" id="papers"><small>PUBLICATIONS</small><h2>Selected Papers</h2>
+<a class="paper" id="paper1" href="https://doi.org/10.1109/TIM.2026.3746822"><b>2026</b><span>A Compact Optical Joint Torque Measurement System Using Redundant Photo-Reflectors and Quadratic-Programming Calibration<em>IEEE Transactions on Instrumentation and Measurement</em></span>↗</a><a class="paper" id="paper2" href="https://doi.org/10.1109/TMECH.2026.3720700"><b>2026</b><span>Dual-MPC Footstep Planning for Robust Quadruped Locomotion<em>IEEE/ASME Transactions on Mechatronics</em></span>↗</a><a class="paper" id="paper3" href="https://doi.org/10.1109/JSEN.2026.3683368"><b>2026</b><span>A Compact PCB-Integrated Inductive Six-Axis Force/Torque Sensor<em>IEEE Sensors Journal</em></span>↗</a><a class="paper" id="paper4" href="https://doi.org/10.1109/TIM.2025.3618428"><b>2025</b><span>Compact and Optimized Optical Six-Axis Force/Torque Sensor for Legged Robots<em>IEEE Transactions on Instrumentation and Measurement</em></span>↗</a><a class="paper" id="paper5" href="https://doi.org/10.1109/JSEN.2025.3603225"><b>2025</b><span>A Miniature High-Resolution Tension Sensor Based on a Photo-Reflector for Robotic Hands and Grippers<em>IEEE Sensors Journal</em></span>↗</a><a class="paper" id="paper6" href="https://doi.org/10.1109/JSEN.2025.3573643"><b>2025</b><span>Temperature Compensation Method for a Six-Axis Force/Torque Sensor Using a Gated Recurrent Unit<em>IEEE Sensors Journal</em></span>↗</a>
+<details><summary>Earlier publication list</summary>	
             <h3>Temperature Compensation Method for a Six-Axis Force/Torque Sensor Using a Gated Recurrent Unit</h3>
             <span class="education-date">June. 2025</span>
             <h4>IEEE Sensors Journal</h4>
@@ -369,59 +336,235 @@
             </ul>
             
     
-    </details><details><summary>Teaching experience</summary>        
-            
-                <h3>Teaching Assistant</h3>
-                <h4>KAIST Department of Mechanical Engineering</h4>
-                <p>
-                    Capstone Design 1 (Prof. Jinwhan Kim)
-                </p>
-            
+    </details><details><summary>Patents</summary>        
+            <h3>6-AXIS FORCE TORQUE SENSOR BASED ON PHOTO COUPLER AND METHOD OF SENSING 6-AXIS FORCE TORQUE BASED ON PHOTO COUPLER MEASUREMENT</h3>
+            <span class="education-date">Feb 2025</span>
+            <h4>KR10-2025-0000095</h4>
+            <ul>
+                <li>
+                    Hyun-Bin Kim, Kyung-Soo Kim, Keun-Ha Choi 
+                </li>
+            </ul>
+        
+        
+            <h3>ROBOT FINGER OF ARTIFICIAL HAND WITH TENSION SENSOR UTILIZING INDUCTANCE</h3>
+            <span class="education-date"> 2024</span>
+            <h4>KR10-2024-0141334</h4>
+            <ul>
+                <li>
+                    Hyun-Bin Kim, Kyung-Soo Kim
+                </li>
+            </ul>
+        
+        
+            <h3>6-AXIS FORCE TORQUE SENSOR BASED ON INDUCTANCE MEASUREMENT AND METHOD OF SENSING 6-AXIS FORCE TORQUE BASED ON INDUCTANCE MEASUREMENT</h3>
+            <span class="education-date"> 2024</span>
+            <h4>KR10-2024-0101868</h4>
+            <ul>
+                <li>
+                    Hyun-Bin Kim, Kyung-Soo Kim
+                </li>
+            </ul>
+        
+        
+            <h3>MOVING ROBOT</h3>
+            <span class="education-date"> 2024</span>
+            <h4>KR10-2024-0095219</h4>
+            <ul>
+                <li>
+                    Hyun-Bin Kim, Kyung-Soo Kim, Keun-Ha Choi, Chanseok Kim, Byeong-Il Ham
+                </li>
+            </ul>
+        
+        
+            <h3>CAMERA EXPLORAION DEVICE FOR INTERNAL INSPECTION OF PIPES</h3>
+            <span class="education-date"> 2024</span>
+            <h4>KR10-2024-0032731</h4>
+            <ul>
+                <li>
+                    Hyun-Bin Kim, Kyung-Soo Kim, Keun-Ha Choi, Chanseok Kim, Keonmu Kim
+                </li>
+            </ul>
+        
+        
+            <h3>OPTICAL NON-CONTACT TORQUE SENSOR</h3>
+            <span class="education-date">2024</span>
+            <h4>KR10-2024-0021550</h4>
+            <ul>
+                <li>
+                    Hyun-Bin Kim, Kyung-Soo Kim
+                </li>
+            </ul>
+        
+        
+            <h3>6-AXIS FORCE/TORQUE SENSOR</h3>
+            <span class="education-date">2022/2024</span>
+            <h4>KR(10-2022-0072314/10-2675600)</h4>
+            <ul>
+                <li>
+                    Hyun-Bin Kim, Kyung-Soo Kim 10.8080/1020220072314
+                </li>
+            </ul>
+                
+    
 
+    </details></section>
+<section class="wrap block" id="projects"><small>RESEARCH ARCHIVE</small><h2>Projects</h2>
+<div class="project-list">        
             
-                <h3>Teaching Assistant</h3>
-                <h4>KAIST Department of Mechanical Engineering</h4>
-                <p>
-                    Linear System Control (Prof. Hae-Won Park)
-                </p>
-            
-            
-                <h3>Teaching Assistant</h3>
-                <h4>KAIST Department of Mechanical Engineering</h4>
-                <p>
-                    Introduction to Robotics Engineering (Prof. Hae-Won Park)
-                </p>
-            
-            
-                <h3>Teaching Assistant</h3>
-                <h4>KAIST Department of Mechanical Engineering</h4>
-                <p>
-                    Linear System Control (Prof. Hae-Won Park)
-                </p>
-            
-            
-                <h3>Teaching Assistant</h3>
-                <h4>KAIST Department of Mechanical Engineering</h4>
-                <p>
-                    Introduction to Robotics Engineering (Prof. Hae-Won Park)
-                </p>
-            
-            
-                <h3>Teaching Assistant</h3>
-                <h4>KAIST Department of Mechanical Engineering</h4>
-                <p>
-                    Linear System Control (Prof. Hae-Won Park)
-                </p>
-            
-            
-                <h3>Teaching Assistant</h3>
-                <h4>KAIST Department of Mechanical Engineering</h4>
-                <p>
-                    Mechatronics System Design (Prof. HyungSoon Park and Prof. Huitaek Yun)
-                </p>
+                
+                    
+                        <img src="images/pros.jpg"  alt="" loading="lazy"/>
+                    
+                    
+                    
+                        <h3>Clinical-Based Development and Validation of High-Performance Prosthetic Hands(National Research Foundation of Korea)(2020-2022)</h3>
+                        <p>
+                            • Developed a motor driver and dual-mode twisted string actuator for robotic hand
+                            and Control using DOB.
+                            • Tools Used: C++, CCS, DSP, BLDC Driver, Maxon Motor, Photo-Coupler, Arduino,
+                            RaspberryPi, STM Nucleoboard, Solidworks, Altium Designer    
+                        </p>
+                        
+                    
+                    
+                
+                
+
+                
+                    
+                        <img src="images/fly.png"  alt="" loading="lazy" />
+                    
+                    
+                    
+                        <h3>Development of Ultra-Efficient Surveillance and Reconnaissance Autonomous Flying Robots Based on Structural Batteries(Agency for defense development)(2020-)</h3>
+                        <p>
+                            • Development of Limbs and Actuation Control with Algorithms for Perching in VTOL
+                                Using Twisted String Actuator
+                            • Control Algorithm Using Reinforce Learning for VTOL
+                            • Tools Used: C++, CCS, DSP, BLDC Driver, Maxon Motor, Photo-Coupler, Arduino,
+                            RaspberryPi, STM Nucleoboard, Solidworks, Altium Designer, IsaacGYM, Gazebo  </p>
+                        
+                    
+                    
+                
+                
+                    
+                        <img src="images/firstpage.jpg"  alt="" loading="lazy" />
+                    
+                    
+                    
+                        <h3>Development of an AI Robot Platform and Standard System for Robot Development and Operation for Seawater Pipeline Inspection(Korea Hydro Nuclear Power)(2020-2022)</h3>
+                        <p>
+                            • Development of Dual Mode Quadruped Robot Using Track Module
+                            • Development of Control Algorithm of Quadruped Robot
+                            • Design of Quadruped Robot and Track Module
+                            • Design of Power and Control PCB
+                            • Design of Inspection Module and Control PCB
+                            • Tools Used: C++, Mbed,STM CubeIDE, STM MCU, BLDC Motor and Driver, Upboard,
+                            IMU, Solidworks, Eagle </p>
+                        
+                    
+                    
+                
+                
+                    
+                        <img src="images/drb.jpg"   alt="" loading="lazy"/>
+                    
+                    
+                    
+                        <h3>DRB-KAIST Center(DRB-Industrial)(2024-)</h3>
+                        <p>
+                            Project Manager
+                            • Development of Autonomous Vehicle
+                            • Design of Autonomous Vehicle
+                            • Design of Power Module and Control PCB
+                            • Design of Sensor Module
+                            • Tools Used: C++, STM CubeIDE, STM MCU, PMSM Motor and Driver, NUC, IMU, Solidworks, Eagle
+                         </p>
+                        
+                    
+                    
+                
+                
             
         
     
-</details></div></section></main>
-<footer id="contact"><div class="wrap block"><small>CONTACT</small><h2><a href="mailto:khb7557@gmail.com">khb7557@gmail.com ↗</a></h2>김현빈 · 건국대학교 기계로봇자동차공학부 <span class="position">조교수 임용 예정 · 2027. 3. 1.</span></div></footer>
-<script src="js/research.js"></script></html>
+    
+</div></section>
+<section class="wrap block" id="gallery">
+<small>LAB GALLERY</small><h2>Research in Pictures</h2>
+<div class="filters" aria-label="연구 분야"><button data-group="0" aria-pressed="true">전체</button><button data-group="1" aria-pressed="false">힘·토크 센싱</button><button data-group="2" aria-pressed="false">보행 로봇</button><button data-group="3" aria-pressed="false">로봇 손</button></div>
+<div class="gallery-grid">
+<a href="images/lab/foot.jpg" data-group="1"><img loading="lazy" src="images/lab/foot.jpg" alt=""><span>로봇 발에 부착한 힘·토크 센서 ↗</span></a>
+<a href="images/lab/pipe.jpg" data-group="2"><img loading="lazy" src="images/lab/pipe.jpg" alt=""><span>배관 내부를 이동하는 사족보행 로봇 ↗</span></a>
+<a href="images/lab/hand.jpg" data-group="3"><img loading="lazy" src="images/lab/hand.jpg" alt=""><span>로봇 손의 관절과 구동부 ↗</span></a>
+<a href="images/lab/sensor.jpg" data-group="1"><img loading="lazy" src="images/lab/sensor.jpg" alt=""><span>6축 힘·토크 센서의 내부 구조 ↗</span></a>
+<a href="images/lab/leg.jpg" data-group="2"><img loading="lazy" src="images/lab/leg.jpg" alt=""><span>단일 다리 구동 실험 ↗</span></a>
+<a href="images/lab/grip.jpg" data-group="3"><img loading="lazy" src="images/lab/grip.jpg" alt=""><span>그리퍼 구동 실험 ↗</span></a>
+<a href="images/lab/board.jpg" data-group="1"><img loading="lazy" src="images/lab/board.jpg" alt=""><span>광학 센서 회로 기판 ↗</span></a>
+<a href="images/lab/control.jpg" data-group="2"><img loading="lazy" src="images/lab/control.jpg" alt=""><span>사족보행 로봇의 제어 보드 ↗</span></a>
+<a href="images/lab/finger.jpg" data-group="3"><img loading="lazy" src="images/lab/finger.jpg" alt=""><span>로봇 손가락의 링크 구조 ↗</span></a>
+<a href="images/lab/sim.jpg" data-group="2"><img loading="lazy" src="images/lab/sim.jpg" alt=""><span>시뮬레이션 환경에서의 사족보행 ↗</span></a>
+<a href="images/lab/test.jpg" data-group="2"><img loading="lazy" src="images/lab/test.jpg" alt=""><span>실험실 환경에서의 보행 실험 ↗</span></a>
+<a href="images/lab/drive.jpg" data-group="3"><img loading="lazy" src="images/lab/drive.jpg" alt=""><span>구동 장치 시험대 ↗</span></a>
+</div>
+<dialog aria-label="사진 크게 보기"><img alt=""><div class="row"><button aria-label="이전 사진">←</button><span></span><button aria-label="다음 사진">→</button><button aria-label="닫기">×</button></div></dialog>
+</section>
+<section id="contact"><div class="wrap block"><small>CONTACT</small><h2><a href="mailto:khb7557@gmail.com">khb7557@gmail.com ↗</a></h2>김현빈 · 건국대학교 기계로봇자동차공학부 <span class="position">조교수 임용 예정 · 2027. 3. 1.</span></div></section></main>
+<script src="js/research.js"></script>
+<script>
+const panels = Array.from(document.querySelectorAll('main > section'))
+const menu = document.querySelectorAll('nav a')
+const siteTitle = document.title
+const viewer = document.querySelector('dialog')
+const photos = Array.from(document.querySelectorAll('.gallery-grid a'))
+const filters = document.querySelectorAll('.filters button')
+for (const filter of filters) filter.onclick = () => {
+  for (const item of filters) item.setAttribute('aria-pressed', String(item === filter))
+  const group = filter.dataset.group
+  for (const photo of photos) photo.hidden = group !== '0' && photo.dataset.group !== group
+}
+let selected
+function displayPhoto(photo) {
+  selected = photo
+  viewer.querySelector('img').src = photo.href
+  viewer.querySelector('span').textContent = photo.textContent.replace(' ↗', '')
+  if (!viewer.open) viewer.showModal()
+}
+function stepPhoto(direction) {
+  const visible = photos.filter(photo => !photo.hidden)
+  displayPhoto(visible[(visible.indexOf(selected) + direction + visible.length) % visible.length])
+}
+for (const photo of photos) photo.onclick = event => {
+  if (!viewer.showModal || event.ctrlKey || event.metaKey) return
+  event.preventDefault()
+  displayPhoto(photo)
+}
+const [previousPhoto, nextPhoto, closePhoto] = viewer.querySelectorAll('button')
+previousPhoto.onclick = () => stepPhoto(-1)
+nextPhoto.onclick = () => stepPhoto(1)
+closePhoto.onclick = () => viewer.close()
+viewer.onkeydown = event => {
+  if (event.key === 'ArrowLeft') stepPhoto(-1)
+  if (event.key === 'ArrowRight') stepPhoto(1)
+}
+function showPage() {
+  if (viewer.open) viewer.close()
+  const target = document.getElementById(location.hash.slice(1))
+  const active = target?.closest('main > section') || panels[0]
+  for (const panel of panels) panel.hidden = panel !== active
+  for (const link of menu) {
+    if (link.hash === '#' + active.id) {
+      link.setAttribute('aria-current', 'page')
+      document.title = active === panels[0] ? siteTitle : link.textContent + ' | Hyun-Bin Kim'
+    } else link.removeAttribute('aria-current')
+  }
+  active.tabIndex = -1
+  active.focus({preventScroll:true})
+  window.scrollTo(0, 0)
+  if (target?.matches('.paper')) target.scrollIntoView({block:'center'})
+}
+window.addEventListener('hashchange', showPage)
+showPage()
+</script></html>
